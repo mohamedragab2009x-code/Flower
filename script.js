@@ -1,55 +1,76 @@
 import * as THREE from 
 "https://cdn.jsdelivr.net/npm/three@0.160/build/three.module.js";
 
+
 const scene = new THREE.Scene();
+
 scene.background = new THREE.Color(0x020005);
 
 
+// الكاميرا
 const camera = new THREE.PerspectiveCamera(
 45,
-innerWidth/innerHeight,
+innerWidth / innerHeight,
 0.1,
 100
 );
 
-camera.position.set(0,2,7);
+camera.position.set(0,1,8);
 
 
+// الرندر
 const renderer = new THREE.WebGLRenderer({
 antialias:true
 });
 
-renderer.setSize(innerWidth,innerHeight);
-document.body.appendChild(renderer.domElement);
+renderer.setSize(
+innerWidth,
+innerHeight
+);
+
+document.body.appendChild(
+renderer.domElement
+);
 
 
-// إضاءة
-scene.add(new THREE.AmbientLight(0xffffff,0.6));
+// الإضاءة
+scene.add(
+new THREE.AmbientLight(
+0xffffff,
+0.7
+)
+);
+
 
 const light = new THREE.PointLight(
 0xff5577,
-5
+6
 );
 
 light.position.set(3,5,3);
+
 scene.add(light);
 
 
-// الوردة كاملة
+
+// الوردة
 const rose = new THREE.Group();
 
 
-// الساق (الجسم)
+// الساق
 const stem = new THREE.Mesh(
+
 new THREE.CylinderGeometry(
 0.12,
 0.18,
 4,
 32
 ),
+
 new THREE.MeshStandardMaterial({
 color:0x087a20
 })
+
 );
 
 stem.position.y=-2;
@@ -57,116 +78,56 @@ stem.position.y=-2;
 rose.add(stem);
 
 
+
 // الرأس
 const head = new THREE.Group();
 
 
-// البتلات الكبيرة
-for(let i=0;i<45;i++){
+// البتلات المفتوحة
+for(let i=0;i<60;i++){
 
 const petal = new THREE.Mesh(
+
 new THREE.SphereGeometry(
-0.8,
+0.9,
 32,
 32
 ),
+
 new THREE.MeshStandardMaterial({
+
 color:0xff003c,
+
 roughness:0.3
+
 })
+
 );
 
 
-let a=i*Math.PI*2/45;
+const angle =
+i*Math.PI*2/60;
+
 
 
 petal.scale.set(
 0.55,
-1,
-0.25
+1.3,
+0.22
 );
 
 
-petal.position.x=Math.cos(a)*0.45;
-petal.position.z=Math.sin(a)*0.45;
-petal.position.y=0.2;
+// فتح البتلات للخارج
+petal.position.x =
+Math.cos(angle)*0.85;
 
+petal.position.z =
+Math.sin(angle)*0.85;
 
-petal.rotation.y=a;
-petal.rotation.x=-0.7;
-
-
-head.add(petal);
-
-}
-
-
-// قلب الرأس
-
-const center = new THREE.Mesh(
-new THREE.SphereGeometry(
-0.35,
-32,
-32
-),
-new THREE.MeshStandardMaterial({
-color:0xffcc00
-})
-);
-
-center.position.y=0.4;
-
-head.add(center);
-
-
-head.position.y=0.4;
-
-rose.add(head);
-
-
-// ورقة
-const leaf = new THREE.Mesh(
-new THREE.SphereGeometry(
-0.6,
-32,
-32
-),
-new THREE.MeshStandardMaterial({
-color:0x0a8f20
-})
-);
-
-leaf.scale.set(
-1.5,
-0.2,
-0.4
-);
-
-leaf.position.set(
-0.5,
--1.5,
-0
-);
-
-rose.add(leaf);
+petal.position.y =
+0.15;
 
 
 
-scene.add(rose);
-
-
-// حركة
-function animate(){
-
-requestAnimationFrame(animate);
-
-rose.rotation.y+=0.005;
-
-renderer.render(
-scene,
-camera
-);
-
-}
-
-animate();
+petal.rotation.y =
+angle
