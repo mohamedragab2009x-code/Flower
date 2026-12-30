@@ -3,11 +3,11 @@ import * as THREE from
 
 import { createRose } from "./rose.js";
 import { createParticles } from "./particles.js";
+import { createEffects } from "./effects.js";
 
 
 // Scene
 const scene = new THREE.Scene();
-
 scene.background = new THREE.Color(0x050005);
 
 
@@ -39,8 +39,8 @@ renderer.domElement
 
 // Lights
 const light = new THREE.PointLight(
-0xffffff,
-3
+0xff99aa,
+5
 );
 
 light.position.set(2,3,4);
@@ -50,21 +50,27 @@ scene.add(light);
 scene.add(
 new THREE.AmbientLight(
 0xffffff,
-1
+0.5
 )
 );
 
 
 // Rose
 const rose = createRose();
-
 scene.add(rose);
 
 
 // Particles
 const particles = createParticles();
-
 scene.add(particles);
+
+
+// Effects
+const composer = createEffects(
+scene,
+camera,
+renderer
+);
 
 
 // Animation
@@ -76,10 +82,7 @@ rose.rotation.y += 0.01;
 
 particles.rotation.y += 0.002;
 
-renderer.render(
-scene,
-camera
-);
+composer.render();
 
 }
 
@@ -97,6 +100,11 @@ innerWidth / innerHeight;
 camera.updateProjectionMatrix();
 
 renderer.setSize(
+innerWidth,
+innerHeight
+);
+
+composer.setSize(
 innerWidth,
 innerHeight
 );
