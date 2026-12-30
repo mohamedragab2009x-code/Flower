@@ -4,28 +4,23 @@ import * as THREE from
 
 const scene = new THREE.Scene();
 
-scene.background =
-new THREE.Color(0x05000a);
-
-scene.fog =
-new THREE.Fog(0x05000a,5,15);
+scene.background = new THREE.Color(0x05000a);
+scene.fog = new THREE.Fog(0x05000a,5,15);
 
 
 
-const camera =
-new THREE.PerspectiveCamera(
+const camera = new THREE.PerspectiveCamera(
 45,
 innerWidth/innerHeight,
 0.1,
 100
 );
 
-camera.position.z=6;
+camera.position.set(0,1,6);
 
 
 
-const renderer =
-new THREE.WebGLRenderer({
+const renderer = new THREE.WebGLRenderer({
 antialias:true
 });
 
@@ -40,20 +35,19 @@ renderer.domElement
 
 
 
-// Lights
+// الإضاءة
 
 scene.add(
 new THREE.AmbientLight(
 0xffffff,
-0.5
+0.6
 )
 );
 
 
-const light =
-new THREE.PointLight(
-0xff3366,
-5
+const light = new THREE.PointLight(
+0xff4466,
+6
 );
 
 light.position.set(2,3,3);
@@ -62,19 +56,17 @@ scene.add(light);
 
 
 
-// Rose
+// الوردة
 
-const rose =
-new THREE.Group();
+const rose = new THREE.Group();
 
 
-for(let i=0;i<60;i++){
+for(let i=0;i<70;i++){
 
-const petal =
-new THREE.Mesh(
+const petal = new THREE.Mesh(
 
 new THREE.SphereGeometry(
-0.7,
+0.6,
 32,
 32
 ),
@@ -91,26 +83,36 @@ roughness:0.25
 
 
 const angle =
-i*Math.PI*2/60;
+i*Math.PI*2/70;
 
+
+// شكل وردة مفتوحة
 
 petal.scale.set(
-0.35,
-1.2,
-0.18
+0.45,
+1.4,
+0.25
 );
 
 
 petal.position.x =
-Math.cos(angle)*0.5;
+Math.cos(angle)*0.85;
 
 
 petal.position.z =
-Math.sin(angle)*0.5;
+Math.sin(angle)*0.85;
+
+
+petal.position.y =
+Math.sin(i)*0.03;
 
 
 petal.rotation.y =
 angle;
+
+
+petal.rotation.x =
+-0.5;
 
 
 rose.add(petal);
@@ -118,22 +120,45 @@ rose.add(petal);
 }
 
 
+// قلب الوردة
+
+const center = new THREE.Mesh(
+
+new THREE.SphereGeometry(
+0.25,
+32,
+32
+),
+
+new THREE.MeshStandardMaterial({
+
+color:0xffcc00
+
+})
+
+);
+
+
+center.position.y=0.25;
+
+rose.add(center);
+
+
 scene.add(rose);
 
 
 
-// Stars
+// نجوم
 
-const geo =
+const starGeometry =
 new THREE.BufferGeometry();
 
+let starPositions=[];
 
-let positions=[];
 
+for(let i=0;i<1200;i++){
 
-for(let i=0;i<1000;i++){
-
-positions.push(
+starPositions.push(
 
 (Math.random()-0.5)*20,
 
@@ -146,25 +171,27 @@ positions.push(
 }
 
 
-geo.setAttribute(
+starGeometry.setAttribute(
+
 "position",
+
 new THREE.Float32BufferAttribute(
-positions,3
+starPositions,
+3
 )
+
 );
 
 
+const stars = new THREE.Points(
 
-const stars =
-new THREE.Points(
-
-geo,
+starGeometry,
 
 new THREE.PointsMaterial({
 
 color:0xffffff,
 
-size:0.02
+size:0.025
 
 })
 
@@ -175,48 +202,30 @@ scene.add(stars);
 
 
 
-// Animation
+// حركة
 
 function animate(){
 
 requestAnimationFrame(animate);
 
 
-rose.rotation.y +=0.01;
+rose.rotation.y +=0.008;
 
 
-// فتح وحركة البتلات
+// حركة حياة للوردة
 
-rose.children.forEach((petal,i)=>{
-
-petal.rotation.x =
-Math.sin(Date.now()*0.001+i)*0.15;
-
-});
-
-
-// نبض الوردة
-
-let scale =
-1+Math.sin(Date.now()*0.002)*0.05;
-
-rose.scale.set(
-scale,
-scale,
-scale
-);
+rose.rotation.z =
+Math.sin(Date.now()*0.002)*0.03;
 
 
 stars.rotation.y +=0.001;
 
 
-// حركة كاميرا
-
 camera.position.x =
 Math.sin(Date.now()*0.0005)*0.5;
 
-camera.lookAt(0,0,0);
 
+camera.lookAt(0,0,0);
 
 
 renderer.render(
@@ -231,7 +240,7 @@ animate();
 
 
 
-// Resize
+// شاشة مختلفة
 
 window.addEventListener(
 "resize",
