@@ -8,7 +8,14 @@ import { createEffects } from "./effects.js";
 
 // Scene
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x050005);
+
+scene.background = new THREE.Color(0xff9966);
+
+scene.fog = new THREE.Fog(
+0xff9966,
+5,
+15
+);
 
 
 // Camera
@@ -19,7 +26,7 @@ innerWidth / innerHeight,
 100
 );
 
-camera.position.z = 5;
+camera.position.set(0,1,6);
 
 
 // Renderer
@@ -32,6 +39,8 @@ innerWidth,
 innerHeight
 );
 
+renderer.shadowMap.enabled = true;
+
 document.body.appendChild(
 renderer.domElement
 );
@@ -39,29 +48,47 @@ renderer.domElement
 
 // Lights
 const light = new THREE.PointLight(
-0xff99aa,
+0xffaa77,
 5
 );
 
-light.position.set(2,3,4);
+light.position.set(2,4,3);
 
 scene.add(light);
+
 
 scene.add(
 new THREE.AmbientLight(
 0xffffff,
-0.5
+0.6
 )
 );
 
 
+// Ground
+const ground = new THREE.Mesh(
+new THREE.PlaneGeometry(20,20),
+new THREE.MeshStandardMaterial({
+color:0x123d12,
+roughness:1
+})
+);
+
+ground.rotation.x = -Math.PI/2;
+ground.position.y = -2.7;
+
+scene.add(ground);
+
+
 // Rose
 const rose = createRose();
+
 scene.add(rose);
 
 
 // Particles
 const particles = createParticles();
+
 scene.add(particles);
 
 
@@ -78,9 +105,24 @@ function animate(){
 
 requestAnimationFrame(animate);
 
-rose.rotation.y += 0.01;
 
-particles.rotation.y += 0.002;
+// حركة الوردة
+rose.rotation.y +=0.01;
+
+rose.rotation.z =
+Math.sin(Date.now()*0.002)*0.03;
+
+
+// حركة الضوء
+particles.rotation.y +=0.002;
+
+
+// Camera cinematic
+camera.position.x =
+Math.sin(Date.now()*0.0005)*0.5;
+
+camera.lookAt(0,0,0);
+
 
 composer.render();
 
@@ -95,7 +137,7 @@ window.addEventListener(
 ()=>{
 
 camera.aspect =
-innerWidth / innerHeight;
+innerWidth/innerHeight;
 
 camera.updateProjectionMatrix();
 
