@@ -1,1 +1,72 @@
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#050505;
+  overflow:hidden;
+}
 
+.scene {
+  perspective:800px;
+}
+
+.flower {
+  width:120px;
+  height:120px;
+  position:relative;
+  transform-style:preserve-3d;
+  animation:spin 5s infinite linear;
+}
+
+.petal {
+  position:absolute;
+  width:80px;
+  height:120px;
+  background:crimson;
+  border-radius:50% 50% 20% 20%;
+  left:20px;
+  top:10px;
+  transform-origin:bottom;
+}
+
+.p1 {transform:rotateY(0deg) translateZ(40px);}
+.p2 {transform:rotateY(90deg) translateZ(40px);}
+.p3 {transform:rotateY(180deg) translateZ(40px);}
+.p4 {transform:rotateY(270deg) translateZ(40px);}
+
+.center {
+  position:absolute;
+  width:40px;
+  height:40px;
+  background:gold;
+  border-radius:50%;
+  left:40px;
+  top:70px;
+  z-index:5;
+}
+
+.stem {
+  position:absolute;
+  width:12px;
+  height:180px;
+  background:green;
+  top:110px;
+  left:55px;
+}
+
+.leaf {
+  position:absolute;
+  width:70px;
+  height:30px;
+  background:green;
+  border-radius:100%;
+  top:220px;
+  left:0;
+}
+
+@keyframes spin {
+  from {transform:rotateY(0deg);}
+  to {transform:rotateY(360deg);}
+}
