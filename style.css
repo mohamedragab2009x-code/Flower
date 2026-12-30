@@ -1,72 +1,79 @@
-body {
-  margin:0;
-  height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:#050505;
-  overflow:hidden;
+body{
+ margin:0;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:radial-gradient(circle,#222,#000);
+ overflow:hidden;
 }
 
-.scene {
-  perspective:800px;
+.flower{
+ position:relative;
+ width:200px;
+ height:300px;
+ transform-style:preserve-3d;
+ animation:rotate 8s infinite linear;
 }
 
-.flower {
-  width:120px;
-  height:120px;
-  position:relative;
-  transform-style:preserve-3d;
-  animation:spin 5s infinite linear;
+.petals span{
+ position:absolute;
+ width:100px;
+ height:160px;
+ left:50px;
+ top:30px;
+ background:linear-gradient(#ff4b6e,#9b0030);
+ border-radius:70% 70% 40% 40%;
+ transform-origin:bottom;
+ box-shadow:0 0 25px #ff003c;
+ animation:bloom 3s infinite alternate;
 }
 
-.petal {
-  position:absolute;
-  width:80px;
-  height:120px;
-  background:crimson;
-  border-radius:50% 50% 20% 20%;
-  left:20px;
-  top:10px;
-  transform-origin:bottom;
+.petals span:nth-child(1){transform:rotateY(0deg) translateZ(60px);}
+.petals span:nth-child(2){transform:rotateY(60deg) translateZ(60px);}
+.petals span:nth-child(3){transform:rotateY(120deg) translateZ(60px);}
+.petals span:nth-child(4){transform:rotateY(180deg) translateZ(60px);}
+.petals span:nth-child(5){transform:rotateY(240deg) translateZ(60px);}
+.petals span:nth-child(6){transform:rotateY(300deg) translateZ(60px);}
+
+.middle{
+ position:absolute;
+ width:60px;
+ height:60px;
+ background:gold;
+ border-radius:50%;
+ left:70px;
+ top:110px;
+ box-shadow:0 0 30px gold;
 }
 
-.p1 {transform:rotateY(0deg) translateZ(40px);}
-.p2 {transform:rotateY(90deg) translateZ(40px);}
-.p3 {transform:rotateY(180deg) translateZ(40px);}
-.p4 {transform:rotateY(270deg) translateZ(40px);}
-
-.center {
-  position:absolute;
-  width:40px;
-  height:40px;
-  background:gold;
-  border-radius:50%;
-  left:40px;
-  top:70px;
-  z-index:5;
+.stem{
+ position:absolute;
+ width:15px;
+ height:180px;
+ background:linear-gradient(green,#064d00);
+ left:92px;
+ top:160px;
+ border-radius:20px;
 }
 
-.stem {
-  position:absolute;
-  width:12px;
-  height:180px;
-  background:green;
-  top:110px;
-  left:55px;
+.leaf{
+ position:absolute;
+ width:90px;
+ height:35px;
+ background:green;
+ border-radius:100% 0;
+ left:20px;
+ top:240px;
+ transform:rotate(-25deg);
 }
 
-.leaf {
-  position:absolute;
-  width:70px;
-  height:30px;
-  background:green;
-  border-radius:100%;
-  top:220px;
-  left:0;
+@keyframes rotate{
+ from{transform:rotateY(0deg);}
+ to{transform:rotateY(360deg);}
 }
 
-@keyframes spin {
-  from {transform:rotateY(0deg);}
-  to {transform:rotateY(360deg);}
+@keyframes bloom{
+ from{scale:0.9;}
+ to{scale:1.05;}
 }
