@@ -4,73 +4,67 @@ import * as THREE from
 
 const scene = new THREE.Scene();
 
-scene.background = new THREE.Color(0x020005);
+scene.background = new THREE.Color(0x050005);
 
 
-// الكاميرا
+// Camera
 const camera = new THREE.PerspectiveCamera(
 45,
-innerWidth / innerHeight,
+window.innerWidth / window.innerHeight,
 0.1,
 100
 );
 
-camera.position.set(0,1,8);
+camera.position.set(0,0,10);
 
 
-// الرندر
+// Renderer
 const renderer = new THREE.WebGLRenderer({
 antialias:true
 });
 
 renderer.setSize(
-innerWidth,
-innerHeight
+window.innerWidth,
+window.innerHeight
 );
 
-document.body.appendChild(
-renderer.domElement
-);
+document.body.appendChild(renderer.domElement);
 
 
-// الإضاءة
+// Lights
 scene.add(
 new THREE.AmbientLight(
 0xffffff,
-0.7
+1
 )
 );
 
 
 const light = new THREE.PointLight(
 0xff5577,
-6
+5
 );
 
-light.position.set(3,5,3);
+light.position.set(3,5,5);
 
 scene.add(light);
 
 
-
-// الوردة
+// Rose group
 const rose = new THREE.Group();
 
 
-// الساق
+// Stem
 const stem = new THREE.Mesh(
-
 new THREE.CylinderGeometry(
 0.12,
 0.18,
 4,
 32
 ),
-
 new THREE.MeshStandardMaterial({
 color:0x087a20
 })
-
 );
 
 stem.position.y=-2;
@@ -79,55 +73,115 @@ rose.add(stem);
 
 
 
-// الرأس
+// Flower head
 const head = new THREE.Group();
 
 
-// البتلات المفتوحة
-for(let i=0;i<60;i++){
+// Open petals
+for(let i=0;i<36;i++){
 
 const petal = new THREE.Mesh(
 
 new THREE.SphereGeometry(
-0.9,
+0.7,
 32,
 32
 ),
 
 new THREE.MeshStandardMaterial({
-
-color:0xff003c,
-
-roughness:0.3
-
+color:0xff0033,
+roughness:0.4
 })
 
 );
 
 
-const angle =
-i*Math.PI*2/60;
-
+let angle =
+(i/36)*Math.PI*2;
 
 
 petal.scale.set(
-0.55,
+0.6,
 1.3,
-0.22
+0.25
 );
 
 
-// فتح البتلات للخارج
 petal.position.x =
-Math.cos(angle)*0.85;
+Math.cos(angle)*0.7;
+
 
 petal.position.z =
-Math.sin(angle)*0.85;
+Math.sin(angle)*0.7;
+
 
 petal.position.y =
-0.15;
-
+0.2;
 
 
 petal.rotation.y =
-angle
+angle;
+
+
+petal.rotation.x =
+-0.9;
+
+
+head.add(petal);
+
+}
+
+
+// Center
+
+const center = new THREE.Mesh(
+
+new THREE.SphereGeometry(
+0.35,
+32,
+32
+),
+
+new THREE.MeshStandardMaterial({
+color:0xffcc00
+})
+
+);
+
+center.position.y=0.3;
+
+head.add(center);
+
+
+head.position.y=0.8;
+
+rose.add(head);
+
+
+scene.add(rose);
+
+
+
+// Animation
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+
+rose.rotation.y +=0.005;
+
+
+head.rotation.z =
+Math.sin(Date.now()*0.002)*0.03;
+
+
+renderer.render(
+scene,
+camera
+);
+
+}
+
+
+animate
