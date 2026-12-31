@@ -64,3 +64,56 @@ point.position.set(3,4,5);
 scene.add(point);
 
 // =================
+// ===============================
+// Happy New Year - Part 2
+// Fireworks
+// ===============================
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+
+function startFireworks() {
+
+    setInterval(() => {
+
+        explode(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height * 0.5
+        );
+
+    }, 700);
+
+}
+
+function explode(x, y) {
+
+    for (let i = 0; i < 90; i++) {
+
+        particles.push({
+
+            x,
+            y,
+
+            dx: (Math.random() - .5) * 9,
+            dy: (Math.random() - .5) * 9,
+
+            life: 100,
+
+            color: `hsl(${Math.random()*360},100%,60%)`
+
+        });
+
+    }
+
+}
+
+function drawFireworks() {
+
+    requestAnimationFrame(drawFireworks);
+
+    ctx.fillStyle = "rgba(0,0,0,.
