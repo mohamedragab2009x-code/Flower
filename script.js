@@ -394,8 +394,24 @@ heart.remove();
 // ===============================
 // Stars Background
 // ===============================
+// ===============================
+// Stars Background
+// ===============================
 
-top =
+for(let i=0;i<150;i++){
+
+let star=document.createElement("div");
+
+star.style.position="fixed";
+star.style.width="3px";
+star.style.height="3px";
+star.style.background="white";
+star.style.borderRadius="50%";
+
+star.style.left =
+Math.random()*100+"vw";
+
+star.style.top =
 Math.random()*100+"vh";
 
 star.style.boxShadow =
@@ -407,7 +423,6 @@ Math.random();
 document.body.appendChild(star);
 
 }
-
 
 // ===============================
 // End Message
