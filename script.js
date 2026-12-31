@@ -117,3 +117,22 @@ function drawFireworks() {
     requestAnimationFrame(drawFireworks);
 
     ctx.fillStyle = "rgba(0,0,0,.
+// ===============================
+// Happy New Year - Part 3
+// Final Effects
+// ===============================
+
+// فتح الوردة تدريجيًا
+let bloom = 0;
+
+function bloomFlower(){
+
+    bloom += 0.01;
+
+    if(bloom > 1) bloom = 1;
+
+    petals.forEach((p,i)=>{
+
+        const angle = (Math.PI*2/petals.length)*i;
+
+        const r = 0.35 + bloom*0
