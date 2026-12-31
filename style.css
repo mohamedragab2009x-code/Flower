@@ -1,0 +1,72 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:#02020f;
+    color:white;
+}
+
+#scene{
+    position:fixed;
+    inset:0;
+    z-index:1;
+}
+
+#fireworks{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:2;
+    pointer-events:none;
+}
+
+#loading{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:20;
+}
+
+#loading h1{
+    color:#ff66aa;
+    font-size:40px;
+    margin-bottom:20px;
+    text-shadow:0 0 20px hotpink;
+}
+
+#count{
+    font-size:90px;
+    font-weight:bold;
+    color:white;
+}
+
+#message{
+    position:absolute;
+    left:50%;
+    top:55%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:700px;
+    text-align:center;
+    opacity:0;
+    transition:2s;
+    z-index:10;
+}
+
+#message.show{
+    opacity:1;
+}
+
+#message h1{
