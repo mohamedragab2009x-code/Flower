@@ -44,6 +44,7 @@ html,body{
     font-size:40px;
     margin-bottom:20px;
     text-shadow:0 0 20px hotpink;
+    text-align:center;
 }
 
 #count{
@@ -52,37 +53,29 @@ html,body{
     color:white;
 }
 
-#message {
-  width: 90%;
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 25px;
-  box-sizing: border-box;
+#message{
+    position:relative;
+    z-index:10;
 
-  background: rgba(0,0,0,0.6);
-  border-radius: 20px;
+    width:90%;
+    max-width:700px;
+    margin:20px auto;
+    padding:25px;
 
-  color: white;
-  text-align: center;
+    background:rgba(0,0,0,0.6);
+    border-radius:20px;
 
-  line-height: 2;
-  font-size: 18px;
+    color:white;
+    text-align:center;
 
-  max-height: 70vh;
-  overflow-y: auto;
-}
+    line-height:2;
+    font-size:18px;
 
-#message h1 {
-  margin-bottom: 15px;
-}
+    max-height:70vh;
+    overflow-y:auto;
 
-#message h2 {
-  margin-bottom: 20px;
-}
-
-#message p {
-  white-space: normal;
-  word-wrap: break-word;
+    opacity:0;
+    transition:1s;
 }
 
 #message.show{
@@ -90,10 +83,35 @@ html,body{
 }
 
 #message h1{
-@media (max-width:600px){
-  #message{
-    font-size:16px;
-    padding:15px;
-    max-height:65vh;
-  }
+    margin-bottom:15px;
 }
+
+#message h2{
+    margin-bottom:20px;
+}
+
+#message p{
+    white-space:normal;
+    word-wrap:break-word;
+}
+
+
+/* للموبايل */
+@media (max-width:600px){
+
+    #loading h1{
+        font-size:28px;
+    }
+
+    #count{
+        font-size:70px;
+    }
+
+    #message{
+        font-size:16px;
+        padding:15px;
+        max-height:65vh;
+        line-height:1.8;
+    }
+}
+    
