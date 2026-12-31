@@ -52,17 +52,37 @@ html,body{
     color:white;
 }
 
-#message{
-    position:absolute;
-    left:50%;
-    top:55%;
-    transform:translate(-50%,-50%);
-    width:90%;
-    max-width:700px;
-    text-align:center;
-    opacity:0;
-    transition:2s;
-    z-index:10;
+#message {
+  width: 90%;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 25px;
+  box-sizing: border-box;
+
+  background: rgba(0,0,0,0.6);
+  border-radius: 20px;
+
+  color: white;
+  text-align: center;
+
+  line-height: 2;
+  font-size: 18px;
+
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+#message h1 {
+  margin-bottom: 15px;
+}
+
+#message h2 {
+  margin-bottom: 20px;
+}
+
+#message p {
+  white-space: normal;
+  word-wrap: break-word;
 }
 
 #message.show{
@@ -70,3 +90,10 @@ html,body{
 }
 
 #message h1{
+@media (max-width:600px){
+  #message{
+    font-size:16px;
+    padding:15px;
+    max-height:65vh;
+  }
+}
