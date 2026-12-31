@@ -1,4 +1,5 @@
-alert("JS شغال");
+
+
 const loading = document.getElementById("loading");
 const count = document.getElementById("count");
 const message = document.getElementById("message");
