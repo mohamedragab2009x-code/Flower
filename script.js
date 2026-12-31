@@ -395,17 +395,40 @@ heart.remove();
 // Stars Background
 // ===============================
 
-for(let i=0;i<150;i++){
+top =
+Math.random()*100+"vh";
 
-let star=document.createElement("div");
+star.style.boxShadow =
+"0 0 10px white";
 
-star.style.position="fixed";
-star.style.width="3px";
-star.style.height="3px";
-star.style.background="white";
-star.style.borderRadius="50%";
+star.style.opacity =
+Math.random();
 
-star.style.left=
-Math.random()*100+"vw";
+document.body.appendChild(star);
 
-star.style
+}
+
+
+// ===============================
+// End Message
+// ===============================
+
+setTimeout(()=>{
+
+let end=document.createElement("div");
+
+end.innerHTML="🌹 كل سنة وإنتِ بخير يا جني ❤️";
+
+end.style.position="fixed";
+end.style.bottom="25px";
+end.style.left="50%";
+end.style.transform="translateX(-50%)";
+
+end.style.color="#ff77bb";
+end.style.fontSize="28px";
+end.style.zIndex="30";
+end.style.textShadow="0 0 15px #ff77bb";
+
+document.body.appendChild(end);
+
+},10000);
